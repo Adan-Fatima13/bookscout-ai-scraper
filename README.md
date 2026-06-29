@@ -39,25 +39,7 @@ This project was developed to practice Python web scraping, data processing, err
 
 ---
 
-## 📁 Project Structure
 
-```text
-bookscout-ai-scraper/
-│
-├── scraper.py
-├── ai_enrichment.py
-├── utils.py
-├── requirements.txt
-├── books.csv
-├── sample_output.csv
-├── README.md
-├── screenshots/
-│   ├── terminal_output.png
-│   └── csv_output.png
-└── LICENSE
-```
-
----
 
 ## 📊 Data Collected
 
@@ -92,44 +74,6 @@ After scraping the data, AI can be used to generate additional information for e
 | Title | AI Summary | Target Reader | Difficulty |
 |-------|------------|--------------|------------|
 | A Light in the Attic | Humorous poetry collection for young readers | Poetry lovers | Beginner |
-
----
-
-## ⚙️ Installation
-
-Clone the repository:
-
-```bash
-git clone https://github.com/YOUR_USERNAME/bookscout-ai-scraper.git
-```
-
-Navigate to the project folder:
-
-```bash
-cd bookscout-ai-scraper
-```
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
----
-
-## ▶️ Usage
-
-Run the scraper:
-
-```bash
-python scraper.py
-```
-
-Run AI enrichment:
-
-```bash
-python ai_enrichment.py
-```
 
 ---
 
@@ -172,49 +116,6 @@ The project includes basic error handling to:
 
 ---
 
-## 📷 Screenshots
-
-The repository includes screenshots demonstrating:
-
-- Successful scraper execution
-- Generated CSV output
-- AI-enriched results
-
----
-
-## 📄 Sample Output
-
-The repository contains a sample CSV file with at least 20 scraped books and AI-generated insights.
-
-Example columns:
-
-```text
-title
-price
-availability
-rating
-product_link
-category
-description
-ai_summary
-target_reader
-difficulty
-```
-
----
-
-## 💡 Challenges Faced
-
-During this project, the following challenges were encountered:
-
-- Understanding website HTML structure
-- Extracting nested data elements
-- Cleaning inconsistent data
-- Handling missing values
-- Integrating AI-generated insights
-- Organizing project files properly
-
----
 
 ## 📚 What I Learned
 

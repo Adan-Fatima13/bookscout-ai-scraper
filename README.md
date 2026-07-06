@@ -1,158 +1,253 @@
-# 📚 BookScout - Web Scraping + AI Enrichment Project
+# 📚 BookScout – Book Scraping & AI-Powered Dashboard
 
-BookScout is a beginner-friendly Python project that demonstrates the complete workflow of web scraping, data cleaning, data storage, and AI-powered data enrichment. The project collects book information from the practice website **Books To Scrape**, processes the data, saves it into a CSV file, and optionally generates AI insights for each book.
+## 📖 Project Overview
 
-This project was developed to practice Python web scraping, data processing, error handling, and API integration skills.
+BookScout is a data analysis and visualization project that combines **web scraping**, **AI-powered data enrichment**, and an **interactive Streamlit dashboard**.
+
+The project scrapes book information from the **Books to Scrape** website, enriches each book with AI-generated insights using **Google Gemini**, stores the processed data in a CSV file, and presents it through an interactive dashboard built with **Streamlit**.
+
+The dashboard allows users to search, filter, analyze, and download book data in an intuitive interface.
 
 ---
 
 ## 🚀 Features
 
-- Scrapes book information from the Books To Scrape website
-- Extracts:
-  - Book title
+### 📥 Web Scraping
+- Scraped all books from the Books to Scrape website.
+- Extracted:
+  - Book Title
   - Price
-  - Availability status
   - Rating
-  - Product page URL
-  - Category (optional)
-  - Book description (optional)
-- Cleans and formats scraped data
-- Saves data into CSV format
-- Implements basic error handling
-- Uses AI to generate additional insights:
-  - One-line summary
-  - Likely genre
-  - Target reader
-  - Difficulty level
+  - Availability
+  - Product Description
+  - Product Page Link
 
 ---
 
-## 🛠 Technologies Used
+### 🤖 AI Data Enrichment (Google Gemini)
 
-- Python 3
-- Requests
-- BeautifulSoup4
-- Pandas
-- OpenAI API (optional)
-- CSV
+Each book description was sent to the Gemini API to generate:
 
----
-
-
-
-## 📊 Data Collected
-
-The scraper extracts the following information:
-
-| Field | Description |
-|-------|-------------|
-| Title | Name of the book |
-| Price | Price of the book |
-| Availability | Stock availability |
-| Rating | Book rating converted into numeric form |
-| Product Link | URL to the product page |
-| Category | Book category (optional) |
-| Description | Book description (optional) |
-
----
-
-## 🤖 AI Enrichment Features
-
-After scraping the data, AI can be used to generate additional information for each book, including:
-
-- Short summary
-- Suggested genre
-- Recommended reader type
-- Difficulty level:
+- AI Summary
+- Genre
+- Target Reader
+- Reading Difficulty
   - Beginner
   - Intermediate
   - Advanced
 
-### Example
+The enriched data was then merged with the scraped dataset and stored in:
 
-| Title | AI Summary | Target Reader | Difficulty |
-|-------|------------|--------------|------------|
-| A Light in the Attic | Humorous poetry collection for young readers | Poetry lovers | Beginner |
-
----
-
-## 📈 Project Workflow
-
-### Step 1: Inspect Website Structure
-
-- Analyze the HTML structure of the website.
-- Identify elements containing book data.
-
-### Step 2: Scrape Data
-
-- Extract book information from the website.
-- Start with a single page and expand gradually.
-
-### Step 3: Clean Data
-
-- Remove extra spaces.
-- Standardize prices.
-- Convert ratings into numeric values.
-
-### Step 4: Save Data
-
-- Export cleaned data to CSV format.
-
-### Step 5: Generate AI Insights
-
-- Use AI to enrich the scraped data with summaries and recommendations.
+```
+books_with_ai.csv
+```
 
 ---
 
-## 🛡 Error Handling
+### 📊 Interactive Streamlit Dashboard
 
-The project includes basic error handling to:
+The dashboard includes:
 
-- Handle missing fields
-- Prevent crashes during scraping
-- Skip invalid records
-- Provide default values when necessary
+#### 🔍 Smart Search
+- Search by title
+- Search by description
+- Search by genre
+- Partial keyword matching
+- Fuzzy matching (typo tolerant)
+- Relevance-based ranking
 
----
+#### 🎛 Filters
+- Genre
+- Rating Range
+- Price Range
+- Sorting by:
+  - Relevance
+  - Highest Rating
+  - Lowest Price
+  - Highest Price
 
+#### 📈 Analytics
+- Ratings Distribution
+- Genre Distribution
+- Reader Difficulty Distribution
+- Average Price by Genre
 
-## 📚 What I Learned
+#### 📚 Book Explorer
+Each book card displays:
 
-This project helped me gain practical experience with:
+- Title
+- Price
+- Rating
+- Genre
+- Difficulty
+- Target Reader
+- AI Summary
+- Full Description
+- Product Page Link
 
-- Web scraping using BeautifulSoup
-- HTTP requests using Requests
-- HTML inspection and parsing
-- Data cleaning techniques
-- CSV file handling
-- Error handling
-- API integration
-- AI-powered data enrichment
-- Project organization and documentation
-
----
-
-## 🔮 Future Improvements
-
-Potential improvements include:
-
-- Scraping all pages of the website
-- Adding SQLite database support
-- Building a Streamlit dashboard
-- Adding progress logging
-- Implementing command-line arguments
-- Supporting export to JSON format
-
----
-
-## ⚠️ Disclaimer
-
-This project uses the educational practice website:
-
-https://books.toscrape.com/
-
-The project is intended for learning purposes only and follows responsible web scraping practices.
+#### 📋 Data Table
+- View complete dataset
+- Download filtered results as CSV
+- Download displayed table
 
 ---
 
+# 🛠 Tech Stack
+
+- Python
+- BeautifulSoup
+- Requests
+- Pandas
+- Google Gemini API
+- Streamlit
+- Plotly
+
+# 🤖 AI Enrichment Process
+
+Instead of sending every book individually to Gemini, books were processed in **batches**.
+
+Each batch generated:
+
+- Summary
+- Genre
+- Target Reader
+- Difficulty
+
+The AI output was validated using a predefined JSON schema to ensure structured and consistent responses.
+
+---
+
+# 💡 Challenges Faced
+
+## 1. Google Gemini API Quota Limits
+
+The biggest challenge was the **free-tier request quota** of the Gemini API.
+
+Since hundreds of books needed AI enrichment, sending one request per book quickly exhausted the daily request limit.
+
+### Solution
+
+- Processed books in batches instead of individual requests.
+- Increased batch size to reduce the total number of API calls.
+- Added delays between requests to reduce the chance of temporary failures.
+- Implemented automatic retry logic for transient errors.
+- Detected daily quota exhaustion and stopped execution gracefully instead of crashing.
+
+---
+
+## 2. Resume After Interruption
+
+If the script stopped because of:
+
+- API quota limits
+- Internet issues
+- Runtime interruption
+
+reprocessing all books would waste time and API requests.
+
+### Solution
+
+Implemented a **progress-saving mechanism**.
+
+After each successful batch:
+
+- Progress is saved in:
+
+```
+books_progress.csv
+```
+
+When the script is run again, it automatically resumes from the last processed book instead of starting from the beginning.
+
+---
+
+## 3. JSON Formatting Issues
+
+Occasionally, AI responses could be inconsistent or malformed.
+
+### Solution
+
+Used Gemini's **JSON response schema** to enforce structured output, ensuring every response contained:
+
+- Summary
+- Genre
+- Target Reader
+- Difficulty
+
+This minimized parsing errors and improved data consistency.
+
+---
+
+## 4. Handling Temporary API Errors
+
+Occasional temporary errors (such as server-side issues) interrupted requests.
+
+### Solution
+
+Implemented automatic retry logic with configurable wait times before retrying failed requests.
+
+---
+
+## 5. Improving User Search Experience
+
+A simple exact-match search was not sufficient.
+
+### Solution
+
+Implemented:
+
+- Partial keyword matching
+- Fuzzy matching using `difflib`
+- Relevance scoring
+- Ranked search results
+
+This allows users to find books even when queries contain spelling mistakes or incomplete titles.
+
+---
+
+# 📈 Future Improvements
+
+- User authentication
+- Book recommendation system
+- Advanced filtering options
+- Personalized reading recommendations
+- Deployment on Streamlit Community Cloud
+- Integration with a database instead of CSV storage
+- AI-powered semantic search using embeddings
+
+---
+
+# 📷 Dashboard Features
+
+- Interactive metrics
+- Search & Discover tab
+- Analytics dashboard
+- Downloadable datasets
+- Responsive Streamlit interface
+
+---
+
+# 📄 Dataset Fields
+
+The final dataset contains:
+
+- Title
+- Price
+- Rating
+- Availability
+- Description
+- Product Link
+- AI Summary
+- Genre
+- Target Reader
+- Difficulty
+
+---
+
+# 👨‍💻 Author
+
+**Adan Fatima**
+
+Computer Science Student
+
+---

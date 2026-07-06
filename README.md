@@ -9,7 +9,11 @@ The project scrapes book information from the **Books to Scrape** website, enric
 The dashboard allows users to search, filter, analyze, and download book data in an intuitive interface.
 
 ---
+## Interface Snapshots:
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/296b6b08-14ec-405b-8e6f-e450e623ae44" />
+<img width="1920" height="1470" alt="Screenshot 2026-07-06 205738" src="https://github.com/user-attachments/assets/a1161871-953a-400b-8de1-25df7d0ebe34" />
 
+---
 ## 🚀 Features
 
 ### 📥 Web Scraping

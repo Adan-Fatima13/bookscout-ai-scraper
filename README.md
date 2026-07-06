@@ -11,7 +11,8 @@ The dashboard allows users to search, filter, analyze, and download book data in
 ---
 ## Interface Snapshots:
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/296b6b08-14ec-405b-8e6f-e450e623ae44" />
-<img width="1920" height="1470" alt="Screenshot 2026-07-06 205738" src="https://github.com/user-attachments/assets/a1161871-953a-400b-8de1-25df7d0ebe34" />
+<img width="1920" height="2050" alt="Screenshot 2026-07-06 205925" src="https://github.com/user-attachments/assets/747209e3-5bc5-49a3-b04b-70fe44f05bc6" />
+
 
 ---
 ## 🚀 Features
